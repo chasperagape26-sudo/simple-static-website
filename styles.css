@@ -114,6 +114,29 @@ a {
   border-color: var(--accent-color);
 }
 
+.hamburger-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hamburger-toggle:hover {
+  background-color: var(--bg-primary);
+  border-color: var(--accent-color);
+}
+
+.hamburger-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
 .theme-icon {
   display: inline-block;
   transition: transform 0.3s ease;
@@ -536,18 +559,84 @@ html[data-theme="dark"] .success-message {
     gap: 0.75rem;
   }
 
+  .hamburger-toggle {
+    display: inline-flex;
+  }
+
   .site-nav {
-    flex-wrap: wrap;
+    display: none;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 1rem 1.25rem 1.25rem;
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .site-nav a,
+  .site-nav .theme-toggle {
+    width: 100%;
     justify-content: center;
-    gap: 1rem;
+  }
+
+  .site-nav a {
+    padding: 0.75rem 0;
+    text-align: center;
+    border-radius: 0.75rem;
+  }
+
+  .hero {
+    padding: 4rem 0 3rem;
+    text-align: center;
+  }
+
+  .hero .container {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+
+  .hero .lead {
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 0.25rem;
+  }
+
+  .btn {
+    width: min(100%, 320px);
+    justify-content: center;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card,
+  .info-panel,
+  .contact-form {
+    width: 100%;
+  }
+
+  .contact-layout {
+    gap: 2rem;
+  }
+
+  .form-wrapper {
+    width: 100%;
   }
 
   .hero {
     padding-top: 3rem;
-  }
-
-  h1 {
-    font-size: 1.75rem;
   }
 
   h2 {

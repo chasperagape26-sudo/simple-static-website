@@ -33,14 +33,35 @@
     }
   }
 
+  // Set up mobile navigation toggle
+  function setupMobileNavToggle() {
+    const navToggle = document.getElementById('mobileMenuToggle');
+    const siteNav = document.getElementById('siteNav');
+    if (navToggle && siteNav) {
+      navToggle.addEventListener('click', function() {
+        const isOpen = siteNav.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      siteNav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          siteNav.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  }
+
   // Run on DOM ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function() {
       initializeTheme();
       setupThemeToggle();
+      setupMobileNavToggle();
     });
   } else {
     initializeTheme();
     setupThemeToggle();
+    setupMobileNavToggle();
   }
 })();
