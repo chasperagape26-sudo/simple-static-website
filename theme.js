@@ -1,4 +1,7 @@
 (function() {
+  // Theme and mobile navigation utilities.
+  // This module handles persistent dark/light mode and the mobile hamburger menu toggle.
+  
   // Initialize theme on page load
   function initializeTheme() {
     const savedTheme = localStorage.getItem('theme') || 'light';
@@ -38,11 +41,13 @@
     const navToggle = document.getElementById('mobileMenuToggle');
     const siteNav = document.getElementById('siteNav');
     if (navToggle && siteNav) {
+      // Toggle the mobile menu and update ARIA state for accessibility
       navToggle.addEventListener('click', function() {
         const isOpen = siteNav.classList.toggle('open');
         navToggle.setAttribute('aria-expanded', String(isOpen));
       });
 
+      // Close the mobile menu when a navigation link is selected
       siteNav.querySelectorAll('a').forEach(function(link) {
         link.addEventListener('click', function() {
           siteNav.classList.remove('open');
