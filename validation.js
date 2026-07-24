@@ -53,6 +53,8 @@
     }
   }
 
+  // Clear all field errors in the contact form.
+
   // Clear all errors
   function clearAllErrors() {
     setError(nameInput, nameError, '');

@@ -132,6 +132,7 @@ a {
   border-color: var(--accent-color);
 }
 
+/* Mobile menu button visible on narrow screens */
 .hamburger-icon {
   font-size: 1.2rem;
   line-height: 1;
