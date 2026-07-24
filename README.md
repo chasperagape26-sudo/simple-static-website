@@ -1,30 +1,56 @@
 # Simple Static Website
 
-A lightweight static website built with HTML, CSS, and JavaScript.
+A minimal, responsive static website template built with HTML, CSS, and vanilla JavaScript.
+
+This project demonstrates a small studio-style site pattern you can reuse or extend for
+personal portfolios, small agencies, or demos. It focuses on clear structure, accessibility,
+and lightweight interactivity without any build tooling.
 
 ## Overview
 
-- `index.html` — homepage with hero section, services, and mobile hamburger navigation.
-- `about.html` — about page with company approach and skills cards.
-- `projects.html` — project showcase page with filter buttons and responsive grid layout.
-- `contact.html` — contact page with a validated contact form.
-- `styles.css` — responsive styling, dark mode support, and mobile layout rules.
-- `theme.js` — dark mode toggle and mobile navigation behavior.
-- `filters.js` — project filtering logic and keyboard navigation support.
-- `validation.js` — contact form validation and success messaging.
+- `index.html` — Homepage with an eye-catching hero, services section, and responsive layout.
+- `about.html` — Company description and skills.
+- `projects.html` — Project showcase with client-side filtering and keyboard support.
+- `contact.html` — Contact form with client-side validation and success feedback.
+- `styles.css` — Theme variables, responsive breakpoints, and utility components.
+- `theme.js` — Handles dark/light mode persistence and mobile navigation toggle.
+- `filters.js` — Implements the project filter buttons and accessible keyboard navigation.
+- `validation.js` — Simple contact form validators and UI feedback.
 
-## Features
+## Key Features
 
-- Dark/light mode with `localStorage` persistence.
-- Mobile hamburger navigation for smaller screens.
-- Responsive grid layouts for service cards, project cards, and forms.
-- Accessible filter buttons with ARIA states and keyboard navigation.
-- Simple contact form validation with inline error messages.
+- Light / dark theme persisted via `localStorage`.
+- Mobile-first responsive layout with a hamburger navigation.
+- Accessible controls: ARIA states on interactive elements, keyboard navigation for filters.
+- Small, dependency-free JavaScript modules for common UI patterns.
 
-## How to use
+## Usage
 
-1. Open any `.html` file in a browser.
-2. Use the theme toggle button to switch between light and dark mode.
-3. On mobile, tap the hamburger icon to open navigation.
-4. On `projects.html`, filter projects using the category buttons.
-5. On `contact.html`, submit the form to see validation states.
+1. Clone or download the repository.
+2. Open any of the `.html` files in a browser (no server required for static preview).
+
+Example (serve locally with Python):
+
+```bash
+python -m http.server 8000
+# then open http://localhost:8000 in your browser
+```
+
+## Responsive & Accessibility Notes
+
+- The layout uses CSS grid and flexbox with breakpoints to stack content on smaller screens.
+- The hamburger menu appears on narrow viewports and toggles the primary navigation.
+- Filter buttons include `aria-pressed` and support arrow/enter keys for keyboard users.
+
+## Contribution
+
+If you'd like to contribute small fixes or improvements (copy edits, accessibility tweaks, layout
+polish), open a pull request or submit an issue describing the change.
+
+## License
+
+This repository is provided as-is for learning and prototyping. Include a license of your choice
+if you plan to publish or share widely.
+
+---
+Updated: README expanded with project description, usage, and contribution guidance.
